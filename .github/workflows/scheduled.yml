@@ -11,12 +11,13 @@ concurrency:
 permissions: {}
 
 jobs:
-  # https://github.com/bcgov/quickstart-openshift-helpers
+  # https://github.com/bcgov/actions-openshift
   schema-spy:
     name: SchemaSpy Documentation
     permissions:
       contents: write
-    uses: bcgov/quickstart-openshift-helpers/.github/workflows/.schema-spy.yml@d9b3d32fb3f03c4699c2dce83ddfff042cd31a1f # v1.0.0
+      pages: write
+    uses: bcgov/actions-openshift/.github/workflows/.schema-spy.yml@3005fc32a76ba3751ea3ab29e3fb731cafbeb40e # v1.0.0
     with:
       flyway_locations: 'filesystem:./backend/src/main/resources/db/migration'
       flyway_schema: 'hrs'
